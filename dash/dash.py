@@ -19,7 +19,7 @@ from dash.routes.snow.swrequest import swrequest
 
 
 @app.listener('before_server_start')
-async def start_services(sanic, loop):
+async def start_services(sanic):
     await db.set_bind(f'postgresql://'
                       f'{app.config.POSTGRES_USER}:'
                       f'{app.config.POSTGRES_PASSWORD}@'
@@ -47,4 +47,6 @@ def main(args):
     app.blueprint(password)
     app.blueprint(manager)
 
-    app.run(host=app.config.ADDRESS, port=app.config.PORT)
+    # Sessions are in memory, so one process; Sanic 22+ workers would also
+    # miss the blueprints registered above.
+    app.run(host=app.config.ADDRESS, port=app.config.PORT, single_process=True)

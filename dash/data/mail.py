@@ -2,7 +2,6 @@ from dash import app
 from dash.data import db
 from email.mime.text import MIMEText
 
-from sendgrid import Mail, SendGridAPIClient
 from smtplib import SMTP_SSL, SMTP
 
 class PenguinPostcard(db.Model):
@@ -21,6 +20,9 @@ class PenguinPostcard(db.Model):
 def send_email(to_emails, subject, html_content):
     match app.config.EMAIL_METHOD:
         case 'SENDGRID':
+            # Imported here so installs without SendGrid configured need not ship it.
+            from sendgrid import Mail, SendGridAPIClient
+
             message = Mail(
                 from_email=app.config.FROM_EMAIL,
                 to_emails=to_emails,

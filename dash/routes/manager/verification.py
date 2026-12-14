@@ -16,7 +16,7 @@ async def verify_page(_):
 
 @verification.get('/<lang>')
 @login_auth()
-async def verify_page(request, lang):
+async def verify_page_lang(request, lang):
     template = env.get_template('manager/verify.html')
     data = await Penguin.query.where(func.lower(Penguin.username) == request.ctx.session.get('username')).gino.first()
     if lang == 'de':

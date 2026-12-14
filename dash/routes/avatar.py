@@ -18,7 +18,7 @@ avatar_item_directory = os.path.abspath("./items")
 
 
 @avatar.listener('before_server_start')
-async def check_avatar_item_directory(app, loop):
+async def check_avatar_item_directory(app):
     if not os.path.exists(avatar_item_directory):
         logger.warn((f'Avatar directory \'{avatar_item_directory}\' is missing! '
                      'Either download from https://icerink.solero.me/media1.clubpenguin.com/avatar/paper/ '

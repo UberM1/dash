@@ -30,7 +30,7 @@ async def activate_page(_, lang):
 
 
 @vanilla_activate.post('/<lang:(en|fr|pt|es)>')
-async def activate_page(request, lang):
+async def activate_submit(request, lang):
     username = request.form.get('name', '')
     activation_code = request.form.get('activationcode', '')
     data = await Penguin.query.where(Penguin.username == username.lower()).gino.first()
